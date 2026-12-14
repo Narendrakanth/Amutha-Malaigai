@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ta">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f6ed">
+    <meta
+      name="description"
+      content="கொல்லைக்காடு, பட்டுக்கோட்டையில் உள்ள அமுதா மளிகை — உங்கள் அன்றாட மளிகைப் பொருட்களுக்கும் வீட்டுத் தேவைகளுக்கும்."
+    >
+    <title>Amutha Maligai</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="அமுதா மளிகை முகப்பு">
+        <span class="brand-mark" aria-hidden="true">அ</span>
+        <span class="brand-name">Amutha <strong>Maligai</strong></span>
+      </a>
+      <form class="header-search" id="product-search" role="search">
+        <label class="sr-only" for="product-search-input">பொருட்களைத் தேடுங்கள்</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="product-search-input" type="search" placeholder="பொருட்களைத் தேடுங்கள்..." autocomplete="off" aria-controls="search-results" aria-expanded="false">
+        <button type="submit" aria-label="தேடுங்கள்">தேடு</button>
+        <div class="search-results" id="search-results" role="listbox" aria-label="தேடல் முடிவுகள்" hidden></div>
+      </form>
+      <button class="cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-label="கூடையைத் திறக்கவும்">
+        <span aria-hidden="true">🛒</span><span class="cart-label">கூடை </span><span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </button>
+      <div class="language-selector" role="group" aria-label="Language selector">
+        <button type="button" class="language-option is-active" data-language="en" aria-pressed="true">EN</button>
+        <button type="button" class="language-option" data-language="ta" aria-pressed="false">TA</button>
+      </div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">வழிசெலுத்தலைத் திறக்கவும்</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="முதன்மை வழிசெலுத்தல்">
+        <a href="#essentials">எங்கள் பொருட்கள்</a>
+        <a href="#wishlist">விருப்பப் பட்டியல் <span class="wishlist-count" id="wishlist-count" aria-live="polite">0</span></a>
+        <a class="nav-offers" href="#offers">சலுகைகள் <span aria-hidden="true">✦</span></a>
+        <a href="#visit">கடையின் விவரம்</a>
+        <a class="nav-call" href="tel:+919843369372">அழைக்க<span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <button class="floating-cart-toggle" id="floating-cart-toggle" type="button" aria-expanded="false" aria-controls="cart-drawer" aria-label="கூடையைத் திறக்கவும்" hidden>
+      <span aria-hidden="true">🛒</span><span>கூடை</span><span class="floating-cart-count" id="floating-cart-count" aria-live="polite">0</span>
+    </button>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> உங்கள் அருகிலுள்ள மளிகைக் கடை</p>
+          <h1>அன்றாடத் தேவைகள்,<br><em>உங்கள் அருகிலேயே.</em></h1>
+          <p class="hero-description">
+            சமையலறைப் பொருட்கள் முதல் வீட்டுத் தேவைகள் வரை, உங்கள் குடும்பத்திற்குத் தேவையான அன்றாடப் பொருட்கள் அனைத்தும் அமுதா மளிகையில்.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+919843369372">கடைக்கு அழைக்க <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#essentials">பொருட்களைத் தேர்ந்தெடுக்க <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <span><strong>கொல்லைக்காடு</strong> மக்களின் நம்பிக்கையான கடை</span>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <img src="hero-products.png" alt="அரிசி, தானியங்கள், எண்ணெய் மற்றும் மளிகைப் பொருட்கள்">
+          <div class="art-caption">தினமும் தேவைப்படும் தரமான பொருட்கள்</div>
+        </div>
+      </section>
+
+      <section class="offers-section" id="offers">
+        <div class="offers-inner">
+          <div class="offers-heading">
+            <div>
+              <span class="section-label">அமுதா மளிகையின் சிறப்பு</span>
+              <h2>வாங்குங்கள், <span>சேமியுங்கள்.</span></h2>
+            </div>
+            <p>உங்கள் பொருட்களுக்கு ஏற்ப தள்ளுபடிகளுடன் மேலும் சேமிக்க.</p>
+          </div>
+
+          <div class="offers-grid">
+            <article class="offer-card offer-green">
+              <div class="offer-image offer-image-rice" aria-hidden="true">
+                <img src="images/offer-rice.png" alt="">
+              </div>
+              <div class="offer-content">
+                <span class="discount">2%</span>
+                <h3>ஒரே பொருளை 2 அல்லது அதற்கு மேல் வாங்கினால்</h3>
+                <p>ஒரே பொருளை 2 அல்லது அதற்கு மேல் வாங்கினால் 2% தள்ளுபடி பெறுங்கள்.</p>
+                <a href="#essentials">பொருட்களைப் பாருங்கள் →</a>
+              </div>
+            </article>
+
+            <article class="offer-card offer-orange">
+              <div class="offer-image offer-image-produce" aria-hidden="true">
+                <img src="images/offer-produce.png" alt="">
+              </div>
+              <div class="offer-content">
+                <span class="discount">5%</span>
+                <h3>₹1,500 முதல்</h3>
+                <p>ஒரே ஆர்டரில் ₹1,500 அல்லது அதற்கு மேல் வாங்கினால், கூடுதல் 5% தள்ளுபடி.</p>
+                <a href="#essentials">பொருட்களைப் பாருங்கள் →</a>
+              </div>
+            </article>
+
+            <article class="offer-card offer-dark">
+              <div class="offer-image offer-image-cart" aria-hidden="true">
+                <img src="images/offer-trolley.png" alt="">
+              </div>
+              <div class="offer-content">
+                <span class="discount">15%</span>
+                <h3>₹2,000 முதல்</h3>
+                <p>ஒரே ஆர்டரில் ₹2,000 அல்லது அதற்கு மேல் வாங்கினால், கூடுதல் 15% தள்ளுபடி.</p>
+                <a href="#essentials">சிறந்த சலுகை →</a>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="offer-note">*ஒரு ஆர்டருக்கு ஒரே தள்ளுபடி மட்டுமே பொருந்தும். விதிமுறைகள் பொருந்தும்*</div>
+        </div>
+      </section>
+
+      <section class="essentials" id="essentials">
+        <div class="essentials-inner">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span></span> பால் பொருள் முதல் மளிகை வரை</p>
+              <h2>அன்றாடத் <em>தேவைகள்.</em></h2>
+            </div>
+            <p>உங்கள் வீட்டு அத்தியாவசியப் பொருட்கள்<br>இப்போது இன்னும் எளிதாக!</p>
+          </div>
+          <div class="category-grid">
+            <button class="category-card card-grains" type="button" data-category="rice" aria-controls="product-panel" aria-expanded="false">
+              <span class="category-visual" aria-hidden="true"><img src="hero-products.png" alt=""></span>
+              <span class="category-number">01</span>
+              <span class="category-title">அரிசி &amp;<br>தானியங்கள்</span>
+              <span class="category-description">புதிய மற்றும் தரமான தானியங்கள்.</span>
+              <span class="category-action">பார்க்கவும் <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="category-card card-pantry" type="button" data-category="cooking" aria-controls="product-panel" aria-expanded="false">
+              <span class="category-visual" aria-hidden="true"><img src="images/category-cooking.png" alt=""></span>
+              <span class="category-number">02</span>
+              <span class="category-title">சமையலறைப்<br>பொருட்கள்</span>
+              <span class="category-description">சமையலுக்குத் தேவையான அத்தியாவசியப் பொருட்கள்.</span>
+              <span class="category-action">பார்க்கவும் <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="category-card card-home" type="button" data-category="home" aria-controls="product-panel" aria-expanded="false">
+              <span class="category-visual" aria-hidden="true"><img src="images/category-home.png" alt=""></span>
+              <span class="category-number">03</span>
+              <span class="category-title">வீட்டுப்<br>பொருட்கள்</span>
+              <span class="category-description">வீட்டிற்குத் தேவையான பயனுள்ள பொருட்கள்.</span>
+              <span class="category-action">பார்க்கவும் <span aria-hidden="true">→</span></span>
+            </button>
+            <button class="category-card card-more" type="button" data-category="more" aria-controls="product-panel" aria-expanded="false">
+              <span class="category-visual" aria-hidden="true"><img src="images/category-more.png" alt=""></span>
+              <span class="category-number">04</span>
+              <span class="category-title">இன்னும் பல!</span>
+              <span class="category-description">உங்களுக்குத் தேவையான பல பொருட்கள்.</span>
+              <span class="category-action">பார்க்கவும் <span aria-hidden="true">→</span></span>
+            </button>
+          </div>
+          <div class="product-panel" id="product-panel" aria-live="polite" hidden>
+            <div class="product-panel-heading">
+              <div>
+                <p class="eyebrow"><span></span> அமுதா மளிகையில்</p>
+                <h3 class="product-title"></h3>
+                <p class="product-intro"></p>
+              </div>
+              <span class="product-count"></span>
+            </div>
+            <div class="product-list"></div>
+            <div class="product-note">
+              <span aria-hidden="true">✳</span>
+              <p>பொருட்களின் இருப்பு நாளுக்கு நாள் மாறலாம். வருவதற்கு முன் உறுதிசெய்ய <a href="tel:+919843369372">எங்களை அழைக்கவும்: 98433 69372</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wishlist-section section-wrap" id="wishlist">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> உங்களுக்குப் பிடித்தவை</p>
+            <h2>என் விருப்பப் <em>பட்டியல்.</em></h2>
+          </div>
+          <p>♡ அழுத்தி, பிடித்த பொருட்களை இங்கே சேமியுங்கள்.</p>
+        </div>
+        <p class="wishlist-empty" id="wishlist-empty">இன்னும் எந்தப் பொருளையும் சேமிக்கவில்லை. பொருள் அட்டையில் உள்ள ♡-ஐ அழுத்துங்கள்.</p>
+        <div class="wishlist-grid" id="wishlist-grid"></div>
+      </section>
+
+      <section class="about-band" id="about">
+        <div class="about-ornament" aria-hidden="true">✳</div>
+        <div class="about-content">
+          <p class="eyebrow eyebrow-light"><span></span> உங்களுக்கு அருகிலேயே</p>
+          <h2>சின்னச் சின்னத் தேவைகள்.<br><em>நிறைவான இல்லம்.</em></h2>
+          <p>உங்கள் வீட்டின் அன்றாடத் தேவைகளைப் பூர்த்தி செய்ய அமுதா மளிகை இங்கே இருக்கிறது. கொல்லைக்காட்டில் உள்ள எங்கள் கடைக்கு வாருங்கள்; உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுக்க அன்புடன் உதவுகிறோம்.</p>
+          <a class="button button-light" href="https://www.google.com/maps/place/Amutha+fanci+Store%26IDFC+MATM/@11.693069,77.2974355,8z/data=!4m6!3m5!1s0x3b0008744f4ad3c7:0xbd0fdf0af67d60ec!8m2!3d10.409652!4d79.196548!16s%2Fg%2F11hbbr_f72?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">வழியைப் பார்க்க <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="about-stamp" aria-hidden="true"><span>உங்கள்<br>அருகில்<br>உங்களுக்காக</span><b>✳</b></div>
+      </section>
+
+      <section class="visit section-wrap" id="visit">
+        <div class="visit-copy">
+          <p class="eyebrow"><span></span> அன்புடன் வரவேற்கிறோம்</p>
+          <h2>எங்கள் கடை <em>உங்கள் அருகில்.</em></h2>
+          <p>கடைக்கு வருவதற்கு முன் விவரம் கேட்க வேண்டுமா? எங்களை அழையுங்கள்.</p>
+          <a class="phone-link" href="tel:+919843369372"><span class="phone-icon" aria-hidden="true">☎</span> +91 98433 69372</a>
+        </div>
+        <div class="address-card">
+          <div class="address-pin" aria-hidden="true">⌖</div>
+          <p class="address-label">கடை முகவரி</p>
+          <address>
+            அமுதா மளிகை<br>
+            வா.கொல்லைக்காடு,<br>
+            பட்டுக்கோட்டை (வட்டம்)<br>
+            தஞ்சாவூர் (மாவட்டம்)
+            614628
+          </address>
+          <a class="address-directions" href="https://www.google.com/maps/place/Amutha+fanci+Store%26IDFC+MATM/@11.693069,77.2974355,8z/data=!4m6!3m5!1s0x3b0008744f4ad3c7:0xbd0fdf0af67d60ec!8m2!3d10.409652!4d79.196548!16s%2Fg%2F11hbbr_f72?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">கூகுள் வரைபடத்தில் பார்க்க <span aria-hidden="true">↗</span></a>
+          <div class="map-lines" aria-hidden="true"><span></span><span></span><span></span><i>●</i></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">அ</span>
+        <span class="brand-name">Amutha <strong>Maligai</strong></span>
+      </a>
+      <p>அன்றாடத் தேவைகள், உங்கள் அருகிலேயே.</p>
+      <span class="footer-place">வா.கொல்லைக்காடு · பட்டுக்கோட்டை · தஞ்சாவூர்</span>
+      <a class="back-top" href="#home" aria-label="மேலே செல்ல">↑</a>
+    </footer>
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+      <div class="cart-heading">
+        <div>
+          <p class="eyebrow"><span></span> உங்கள் தேர்வுகள்</p>
+          <h2 id="cart-title">வாங்கும் கூடை</h2>
+        </div>
+        <button class="cart-close" id="cart-close" type="button" aria-label="கூடையை மூடவும்">×</button>
+      </div>
+      <p class="cart-empty" id="cart-empty">கூடை காலியாக உள்ளது. உங்களுக்குத் தேவையான பொருட்களைச் சேர்க்கவும்.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+      <div class="cart-offer-status" id="cart-offer-status">பொருட்களைச் சேர்த்து, பொருந்தும் சலுகையைப் பாருங்கள்.</div>
+      <div class="cart-summary">
+        <span>மொத்தம்</span>
+        <strong id="cart-total">விலை உறுதி செய்யப்படும்</strong>
+      </div>
+      <p class="cart-price-note">பொருட்களின் விலையை WhatsApp-ல் உறுதிசெய்து தெரிவிப்போம்.</p>
+      <a class="button button-primary cart-order" id="checkout-order" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">WhatsApp-ல் ஆர்டர் செய்ய <span aria-hidden="true">↗</span></a>
+    </aside>
+    <script src="script.js"></script>
+  </body>
+</html>
