@@ -1,16 +1,40 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
+const menuLabel = menuToggle.querySelector(".sr-only");
+
+function closeMenu(restoreFocus = false) {
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuLabel.textContent = "வழிசெலுத்தலைத் திறக்கவும்";
+  siteNav.classList.remove("is-open");
+  if (restoreFocus) {
+    menuToggle.focus();
+  }
+}
 
 menuToggle.addEventListener("click", () => {
   const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  menuLabel.textContent = isExpanded ? "வழிசெலுத்தலைத் திறக்கவும்" : "வழிசெலுத்தலை மூடவும்";
   siteNav.classList.toggle("is-open", !isExpanded);
 });
 
 siteNav.addEventListener("click", (event) => {
   if (event.target.closest("a")) {
-    menuToggle.setAttribute("aria-expanded", "false");
-    siteNav.classList.remove("is-open");
+    closeMenu();
+  }
+});
+
+document.addEventListener("click", (event) => {
+  if (menuToggle.getAttribute("aria-expanded") === "true"
+    && !siteNav.contains(event.target)
+    && !menuToggle.contains(event.target)) {
+    closeMenu();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    closeMenu(true);
   }
 });
 
